@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetName>$(AssemblyName).net</TargetName>
+    <DefineConstants>$(DefineConstants);SERVER</DefineConstants>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CitizenFX.Core.Server" Version="1.0.26803" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Afov.Weather.Core\Afov.Weather.Core.csproj" />
+    <ProjectReference Include="..\Afov.Weather.Contracts\Afov.Weather.Contracts.csproj" />
+  </ItemGroup>
+</Project>
