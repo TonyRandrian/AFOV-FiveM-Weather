@@ -7,6 +7,8 @@ public sealed class ClockSettings
     private const int MinutesPerDay = 24 * 60;
 
     public static readonly TimeSpan MinimumDayDuration = TimeSpan.FromMinutes(1);
+    public static readonly TimeSpan MaximumDayDuration = TimeSpan.FromDays(1);
+
     public TimeSpan DayDuration { get; }
     public TimeSpan RealTimePerGameMinute { get; }
     public double TimeScale { get; }
@@ -17,6 +19,10 @@ public sealed class ClockSettings
         if (dayDuration < MinimumDayDuration)
             throw new ArgumentOutOfRangeException(
                 nameof(dayDuration), dayDuration, $"A game day must last at least {MinimumDayDuration}.");
+
+        if (dayDuration > MaximumDayDuration)
+            throw new ArgumentOutOfRangeException(
+                nameof(dayDuration), dayDuration, $"A game day must last at most {MaximumDayDuration}.");
 
         DayDuration = dayDuration;
         RealTimePerGameMinute = TimeSpan.FromTicks(dayDuration.Ticks / MinutesPerDay);

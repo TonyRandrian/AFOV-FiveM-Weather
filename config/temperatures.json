@@ -1,0 +1,410 @@
+[
+  {
+    "weather": "EXTRASUNNY",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 18.0
+  },
+  {
+    "weather": "EXTRASUNNY",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 24.0
+  },
+  {
+    "weather": "EXTRASUNNY",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 32.0
+  },
+  {
+    "weather": "EXTRASUNNY",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 24.0
+  },
+  {
+    "weather": "CLEAR",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 15.0
+  },
+  {
+    "weather": "CLEAR",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 20.0
+  },
+  {
+    "weather": "CLEAR",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 26.0
+  },
+  {
+    "weather": "CLEAR",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 20.0
+  },
+  {
+    "weather": "CLOUDS",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 14.0
+  },
+  {
+    "weather": "CLOUDS",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 17.0
+  },
+  {
+    "weather": "CLOUDS",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 21.0
+  },
+  {
+    "weather": "CLOUDS",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 16.0
+  },
+  {
+    "weather": "SMOG",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 16.0
+  },
+  {
+    "weather": "SMOG",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 19.0
+  },
+  {
+    "weather": "SMOG",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 23.0
+  },
+  {
+    "weather": "SMOG",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 18.0
+  },
+  {
+    "weather": "FOGGY",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 10.0
+  },
+  {
+    "weather": "FOGGY",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 11.0
+  },
+  {
+    "weather": "FOGGY",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 15.0
+  },
+  {
+    "weather": "FOGGY",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 12.0
+  },
+  {
+    "weather": "OVERCAST",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 12.0
+  },
+  {
+    "weather": "OVERCAST",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 14.0
+  },
+  {
+    "weather": "OVERCAST",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 18.0
+  },
+  {
+    "weather": "OVERCAST",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 14.0
+  },
+  {
+    "weather": "RAIN",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 9.0
+  },
+  {
+    "weather": "RAIN",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 11.0
+  },
+  {
+    "weather": "RAIN",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 14.0
+  },
+  {
+    "weather": "RAIN",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 10.0
+  },
+  {
+    "weather": "THUNDER",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 8.0
+  },
+  {
+    "weather": "THUNDER",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 10.0
+  },
+  {
+    "weather": "THUNDER",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 12.0
+  },
+  {
+    "weather": "THUNDER",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 9.0
+  },
+  {
+    "weather": "CLEARING",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 11.0
+  },
+  {
+    "weather": "CLEARING",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 15.0
+  },
+  {
+    "weather": "CLEARING",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 19.0
+  },
+  {
+    "weather": "CLEARING",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 14.0
+  },
+  {
+    "weather": "NEUTRAL",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 15.0
+  },
+  {
+    "weather": "NEUTRAL",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 18.0
+  },
+  {
+    "weather": "NEUTRAL",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 22.0
+  },
+  {
+    "weather": "NEUTRAL",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 17.0
+  },
+  {
+    "weather": "SNOW",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": -3.0
+  },
+  {
+    "weather": "SNOW",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": -2.0
+  },
+  {
+    "weather": "SNOW",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 0.0
+  },
+  {
+    "weather": "SNOW",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": -2.0
+  },
+  {
+    "weather": "BLIZZARD",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": -8.0
+  },
+  {
+    "weather": "BLIZZARD",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": -6.0
+  },
+  {
+    "weather": "BLIZZARD",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": -4.0
+  },
+  {
+    "weather": "BLIZZARD",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": -7.0
+  },
+  {
+    "weather": "SNOWLIGHT",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": -2.0
+  },
+  {
+    "weather": "SNOWLIGHT",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": -1.0
+  },
+  {
+    "weather": "SNOWLIGHT",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 1.0
+  },
+  {
+    "weather": "SNOWLIGHT",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": -1.0
+  },
+  {
+    "weather": "XMAS",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": -5.0
+  },
+  {
+    "weather": "XMAS",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": -4.0
+  },
+  {
+    "weather": "XMAS",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": -1.0
+  },
+  {
+    "weather": "XMAS",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": -3.0
+  },
+  {
+    "weather": "HALLOWEEN",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 6.0
+  },
+  {
+    "weather": "HALLOWEEN",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 8.0
+  },
+  {
+    "weather": "HALLOWEEN",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 11.0
+  },
+  {
+    "weather": "HALLOWEEN",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 7.0
+  },
+  {
+    "weather": "RAIN_HALLOWEEN",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": 6.0
+  },
+  {
+    "weather": "RAIN_HALLOWEEN",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": 8.0
+  },
+  {
+    "weather": "RAIN_HALLOWEEN",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 11.0
+  },
+  {
+    "weather": "RAIN_HALLOWEEN",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": 7.0
+  },
+  {
+    "weather": "SNOW_HALLOWEEN",
+    "fromHour": 0,
+    "toHour": 6,
+    "celsius": -3.0
+  },
+  {
+    "weather": "SNOW_HALLOWEEN",
+    "fromHour": 6,
+    "toHour": 12,
+    "celsius": -2.0
+  },
+  {
+    "weather": "SNOW_HALLOWEEN",
+    "fromHour": 12,
+    "toHour": 18,
+    "celsius": 0.0
+  },
+  {
+    "weather": "SNOW_HALLOWEEN",
+    "fromHour": 18,
+    "toHour": 24,
+    "celsius": -2.0
+  }
+]
