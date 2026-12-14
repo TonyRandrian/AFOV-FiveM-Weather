@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.Serialization;
 
 using Afov.Weather.Core.Climate;
 using Afov.Weather.Core.Clock;
@@ -70,7 +69,7 @@ public sealed class JsonWeatherConfigSource : IWeatherConfigSource
         try
         {
             return JsonConvert.DeserializeObject<T>(json!, Settings)
-                ?? throw new InvalidOperationException($"{path}: file conatins null.");
+                ?? throw new InvalidOperationException($"{path}: file contains null.");
         }
         catch (JsonException exception)
         {
