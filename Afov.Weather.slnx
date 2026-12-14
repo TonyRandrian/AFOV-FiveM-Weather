@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Afov.Weather.Core.Tests/Afov.Weather.Core.Tests.csproj" />
+  </Folder>
   <Project Path="src/Afov.Weather.Client/Afov.Weather.Client.csproj" Id="c1990192-ad98-4d91-af86-67d1548a7354" />
   <Project Path="src/Afov.Weather.Contracts/Afov.Weather.Contracts.csproj" Id="84ede22e-7941-4e3e-af13-e075a8d95fa8" />
   <Project Path="src/Afov.Weather.Core/Afov.Weather.Core.csproj" Id="6b74bd18-b414-4c55-80cc-265eb2cd73d4" />
