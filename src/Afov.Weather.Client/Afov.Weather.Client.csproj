@@ -1,7 +1,5 @@
 ﻿<Project Sdk="CitizenFX.Sdk.Client/0.2.3">
   <ItemGroup>
-    <Compile Include="..\Afov.Weather.Contracts\**\*.cs"
-             Exclude="..\Afov.Weather.Contracts\bin\**;..\Afov.Weather.Contracts\obj\**"
-             Link="Contracts\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\Afov.Weather.Contracts\**\*.cs" Exclude="..\Afov.Weather.Contracts\bin\**;..\Afov.Weather.Contracts\obj\**" Link="Contracts\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
