@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using Afov.Weather.Core.Climate;
 using Afov.Weather.Core.Clock;
+using Afov.Weather.Core.Weather;
 using Afov.Weather.Server.Configuration.Json;
 
 using Newtonsoft.Json;
@@ -13,6 +14,7 @@ public sealed class JsonWeatherConfigSource : IWeatherConfigSource
 {
     private const string ClockFile = "config/clock.json";
     private const string TemperaturesFile = "config/temperatures.json";
+    private const string WeatherFile = "config/weather.json";
 
 
     private static readonly JsonSerializerSettings Settings = new()
@@ -35,8 +37,9 @@ public sealed class JsonWeatherConfigSource : IWeatherConfigSource
         List<TemperatureEntry> entries = ReadEntries<TemperatureEntryJson, TemperatureEntry>(
             TemperaturesFile, json => json.ToEntry());
         TemperatureTable temperatures = Build(TemperaturesFile, () => new TemperatureTable(entries));
+        WeatherSettings weather = ReadObject<WeatherJson, WeatherSettings>(WeatherFile, json => json.ToSettings());
 
-        return new WeatherConfig(clock, temperatures);
+        return new WeatherConfig(clock, temperatures, weather);
     }
 
     private TResult ReadObject<TJson, TResult>(string path, Func<TJson, TResult> convert)
