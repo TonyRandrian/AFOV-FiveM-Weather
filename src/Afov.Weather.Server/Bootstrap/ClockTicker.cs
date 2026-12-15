@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 
 using Afov.Weather.Core.Clock;
 using Afov.Weather.Core.Common;
+using Afov.Weather.Server.Api.Publishers;
 
 using CitizenFX.Core;
 using CitizenFX.Core.Native;
@@ -14,17 +15,15 @@ internal sealed class ClockTicker
     private const int IntervalMilliseconds = 1000;
 
     private readonly WorldClock _clock;
-    private readonly ILogger _logger;
+    private readonly ClockPublisher _publisher;
     private long _lastTickTime;
-    private int _lastLoggedHour;
 
 
-    public ClockTicker(WorldClock clock, ILogger logger)
+    public ClockTicker(WorldClock clock, ClockPublisher publisher)
     {
         _clock = clock ?? throw new ArgumentNullException(nameof(clock));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _publisher = publisher ?? throw new ArgumentNullException(nameof(publisher));
         _lastTickTime = API.GetGameTimer();
-        _lastLoggedHour = clock.Now.Hour;
     }
 
     public async Task OnTickAsync()
@@ -36,11 +35,6 @@ internal sealed class ClockTicker
         _lastTickTime = now;
 
         GameTime time = _clock.Advance(elapsed);
-
-        if (time.Hour != _lastLoggedHour)
-        {
-            _lastLoggedHour = time.Hour;
-            _logger.Info($"Game time: {time}");
-        }
+        _publisher.Publish(time);
     }
 }
