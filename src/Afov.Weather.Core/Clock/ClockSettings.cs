@@ -12,9 +12,10 @@ public sealed class ClockSettings
     public TimeSpan DayDuration { get; }
     public TimeSpan RealTimePerGameMinute { get; }
     public double TimeScale { get; }
+    public GameTime StartTime { get; }
 
 
-    public ClockSettings(TimeSpan dayDuration)
+    public ClockSettings(TimeSpan dayDuration, GameTime startTime)
     {
         if (dayDuration < MinimumDayDuration)
             throw new ArgumentOutOfRangeException(
@@ -27,6 +28,7 @@ public sealed class ClockSettings
         DayDuration = dayDuration;
         RealTimePerGameMinute = TimeSpan.FromTicks(dayDuration.Ticks / MinutesPerDay);
         TimeScale = (double)TimeSpan.TicksPerDay / dayDuration.Ticks;
+        StartTime = startTime;
     }
 
     public TimeSpan ToGameTime(TimeSpan realElapsed)

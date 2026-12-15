@@ -1,5 +1,6 @@
 ﻿using System;
 
+using Afov.Weather.Core.Clock;
 using Afov.Weather.Core.Common;
 using Afov.Weather.Server.Configuration;
 using Afov.Weather.Server.Configuration.Sources;
@@ -35,8 +36,11 @@ public sealed class ServerMain : BaseScript
             new JsonWeatherConfigSource(path => API.LoadResourceFile(resourceName, path));
         WeatherConfig config = configSource.Load();
 
+        WorldClock clock = new(config.Clock, config.Clock.StartTime);
+        Tick += new ClockTicker(clock, _logger).OnTickAsync;
+
         _logger.Info(
-            $"Started: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}),"
-            + $"{config.Temperatures.Count} temperature entries loaded.");
+            $"Started at {clock.Now}: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), " +
+            $"{config.Temperatures.Count} temperature entries loaded");
     }
 }
