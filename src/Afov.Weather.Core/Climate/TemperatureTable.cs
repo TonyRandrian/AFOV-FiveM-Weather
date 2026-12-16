@@ -58,9 +58,11 @@ public sealed class TemperatureTable
         double beforeMiddle = Middle(before);
         double afterMiddle = Middle(after);
 
+        /// At 01:00AM the before middle is 21:00PM which is >, we substract 24hours to get -3
         if (beforeMiddle > hour)
             beforeMiddle -= HourRange.HoursPerDay;
 
+        /// At 23:00AM the after middle is 03:00AM which is <, we add 24hours to get 27
         if (afterMiddle <= hour)
             afterMiddle += HourRange.HoursPerDay;
 
