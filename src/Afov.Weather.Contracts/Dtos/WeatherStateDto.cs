@@ -41,7 +41,7 @@ public sealed class WeatherStateDto
         if (!TryReadText(fields, nameof(From), out string from)
             || !TryReadText(fields, nameof(To), out string to)
             || !TryReadFloat(fields, nameof(Progress), out float progress)
-            || !TryReadFloat(fields, nameof(RemainingSeconds), out float remainingSeconds)
+            || !TryReadFloat(fields, nameof(RemainingSeconds), out float remainingSeconds))
             return null;
 
         return new WeatherStateDto(from, to, progress, remainingSeconds);

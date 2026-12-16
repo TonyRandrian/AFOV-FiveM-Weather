@@ -22,7 +22,7 @@ internal sealed class WeatherActuator
         if (sameTransition)
             return;
 
-        ApplyNow(state.To);
+        ApplyNow(state);
     }
 
     public void Reapply()
