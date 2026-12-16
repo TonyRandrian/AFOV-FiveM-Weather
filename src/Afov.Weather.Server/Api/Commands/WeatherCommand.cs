@@ -43,15 +43,19 @@ internal sealed class WeatherCommand
             Reply(source, $"Usage: /{Name} <weather>. Weathers: {names}");
             return;
         }
-
+         
         WeatherState state = _weather.ChangeTo(weather);
-        _publisher.Publish(state);
+        _publisher.Publish(_weather);
+
+        string change = state.IsSteady
+            ? $"Weather is now {state}"
+            : $"Weather changing to {WeatherTypeNames.ToGameName(state.To)} in {_weather.RemainingTransitionTime:mm\\:ss}";
 
         string author = source == ConsoleSource ? "the console" : $"player #{source}";
-        _logger.Info($"Weather changed to {state} by {author}");
+        _logger.Info($"{change} (by {author}).");
 
         if (source != ConsoleSource)
-            Reply(source, $"Weather changed to {state}.");
+            Reply(source, $"{change}.");
     }
 
     private void Reply(int source, string message)

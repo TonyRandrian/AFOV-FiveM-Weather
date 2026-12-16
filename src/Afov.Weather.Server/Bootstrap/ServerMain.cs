@@ -42,12 +42,13 @@ public sealed class ServerMain : BaseScript
 
         ClockPublisher clockPublisher = new(GlobalState, config.Clock);
         clockPublisher.Publish(clock.Now);
-        Tick += new ClockTicker(clock, clockPublisher).OnTickAsync;
 
-        WorldWeather weather = new(config.Weather.StartWeather);
+        WorldWeather weather = new(config.Weather.StartWeather, config.Weather.TransitionDuration);
         WeatherPublisher weatherPublisher = new(GlobalState);
-        weatherPublisher.Publish(weather.Current);
+        weatherPublisher.Publish(weather);
         new WeatherCommand(weather, weatherPublisher, Players, _logger).Register();
+
+        Tick += new WorldTicker(clock, weather, clockPublisher, weatherPublisher).OnTickAsync;
 
         _logger.Info(
             $"Started at {clock.Now} with {weather.Current}: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), " +

@@ -11,12 +11,15 @@ internal sealed class WeatherJson
     [JsonProperty(Required = Required.Always)]
     public string StartWeather { get; set; } = string.Empty;
 
+    [JsonProperty(Required = Required.Always)]
+    public TimeSpan TransitionDuration { get; set; }
+
 
     public WeatherSettings ToSettings()
     {
         if (!WeatherTypeNames.TryParse(StartWeather, out WeatherType startWeather))
             throw new ArgumentException($"Unknown weather '{StartWeather}'.", nameof(StartWeather));
 
-        return new WeatherSettings(startWeather);
+        return new WeatherSettings(startWeather, TransitionDuration);
     }
 }

@@ -9,13 +9,17 @@ public sealed class WeatherStateDto
     public string From { get; }
     public string To { get; }
     public float Progress { get; }
+    public float RemainingSeconds { get; }
+
+    public bool IsSteady => From == To || Progress >= 1f;
 
 
-    public WeatherStateDto(string from, string to, float progress)
+    public WeatherStateDto(string from, string to, float progress, float remainingSeconds)
     {
         From = from;
         To = to;
         Progress = progress;
+        RemainingSeconds = remainingSeconds;
     }
 
     public Dictionary<string, object> ToState()
@@ -25,6 +29,7 @@ public sealed class WeatherStateDto
             [nameof(From)] = From,
             [nameof(To)] = To,
             [nameof(Progress)] = Progress,
+            [nameof(RemainingSeconds)] = RemainingSeconds,
         };
     }
 
@@ -35,10 +40,11 @@ public sealed class WeatherStateDto
 
         if (!TryReadText(fields, nameof(From), out string from)
             || !TryReadText(fields, nameof(To), out string to)
-            || !TryReadFloat(fields, nameof(Progress), out float progress))
+            || !TryReadFloat(fields, nameof(Progress), out float progress)
+            || !TryReadFloat(fields, nameof(RemainingSeconds), out float remainingSeconds)
             return null;
 
-        return new WeatherStateDto(from, to, progress);
+        return new WeatherStateDto(from, to, progress, remainingSeconds);
     }
 
     private static bool TryReadText(IDictionary<string, object> fields, string name, out string value)

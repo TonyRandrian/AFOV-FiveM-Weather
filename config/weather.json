@@ -1,3 +1,4 @@
 {
-  "startWeather": "THUNDER"
+  "startWeather": "THUNDER",
+  "transitionDuration": "00:01:00"
 }
