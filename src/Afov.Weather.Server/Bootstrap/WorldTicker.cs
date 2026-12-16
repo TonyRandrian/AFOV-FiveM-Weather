@@ -60,7 +60,7 @@ internal sealed class WorldTicker
         if (weather.To != target)
             _logger.Info($"Weather changing to {WeatherTypeNames.ToGameName(weather.To)} (cycle).");
 
-        _clockPublisher.Publish(_clock.Advance(elapsed));
+        _clockPublisher.Publish(time);
         _weatherPublisher.Publish(_weather);
         _temperaturePublisher.Publish(_temperatures.CelsiusAt(weather, time));
     }
