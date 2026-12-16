@@ -30,6 +30,6 @@ public readonly struct HourRange
 
     public override string ToString()
     {
-        return $"[{FromHour:00}h - {ToHour:00}h]";
+        return $"[{FromHour:00}h - {ToHour:00}h[";
     }
 }

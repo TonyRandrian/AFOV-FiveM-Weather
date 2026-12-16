@@ -59,6 +59,7 @@ public sealed class ServerMain : BaseScript
             clock, weather, config.Temperatures, clockPublisher, weatherPublisher, temperaturePublisher, _logger).OnTickAsync;
 
         _logger.Info(
-           $"Started at {clock.Now} with {weather.Current} ({celsius:0.0} °C): a game day lasts ...");
+            $"Started at {clock.Now} with {weather.Current} ({celsius:0.0} °C): a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), "
+            + $"{config.Temperatures.Count} temperature entries loaded.");
     }
 }

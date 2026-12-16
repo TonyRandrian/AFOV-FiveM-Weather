@@ -36,6 +36,5 @@ internal sealed class WeatherStateListener
             return;
 
         _actuator.Apply(state);
-        Debug.WriteLine($"[Weather] Weather applied: {state.To}");
     }
 }
