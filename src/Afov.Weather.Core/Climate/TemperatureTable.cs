@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
+using Afov.Weather.Core.Clock;
 using Afov.Weather.Core.Common;
 using Afov.Weather.Core.Weather;
 
@@ -29,22 +30,47 @@ public sealed class TemperatureTable
         Count = _entriesByWeather.Values.Sum(weatherEntries => weatherEntries.Length);
     }
 
-    public float CelsiusAt(WeatherType weather, int hour)
+    public float CelsiusAt(WeatherState weather, GameTime time)
     {
-        if (hour < 0 || hour >= HourRange.HoursPerDay)
-            throw new ArgumentOutOfRangeException(nameof(hour), hour, "Hour must be between 0 and 23");
+        if (weather.IsSteady)
+            return CelsiusAt(weather.To, time);
 
-        if (!_entriesByWeather.TryGetValue(weather, out TemperatureEntry[]? weatherEntries)
-            || weatherEntries is null)
-            throw new ArgumentOutOfRangeException(nameof(weather), weather, "Unknown weather type.");
+        float from = CelsiusAt(weather.From, time);
+        float to = CelsiusAt(weather.To, time);
 
-        foreach (TemperatureEntry entry in weatherEntries)
-        {
-            if (entry.Hours.Contains(hour))
-                return entry.Celsius;
-        }
+        return from + (to - from) * weather.Progress;
+    }
 
-        throw new InvalidOperationException($"No temperature for {WeatherTypeNames.ToGameName(weather)} at {hour}h");
+    private float CelsiusAt(WeatherType weather, GameTime time)
+    {
+        if (_entriesByWeather.TryGetValue(weather, out TemperatureEntry[]? weatherEntries) || weatherEntries is null)
+            throw new ArgumentOutOfRangeException(nameof(weather), weather, "Unknown weather type");
+
+        double hour = time.TimeOfDay.TotalHours;
+
+        int next = 0;
+        while (next < weatherEntries.Length && Middle(weatherEntries[next]) <= hour)
+            next++;
+
+        TemperatureEntry before = weatherEntries[(next - 1 + weatherEntries.Length) % weatherEntries.Length];
+        TemperatureEntry after = weatherEntries[next % weatherEntries.Length];
+
+        double beforeMiddle = Middle(before);
+        double afterMiddle = Middle(after);
+
+        if (beforeMiddle > hour)
+            beforeMiddle -= HourRange.HoursPerDay;
+
+        if (afterMiddle <= hour)
+            afterMiddle += HourRange.HoursPerDay;
+
+        double ratio = (hour - beforeMiddle) / (afterMiddle - beforeMiddle);
+        return (float)(before.Celsius + (after.Celsius - before.Celsius) * ratio);
+    }
+
+    private static double Middle(TemperatureEntry entry)
+    {
+        return (entry.Hours.FromHour + entry.Hours.ToHour) / 2.0;
     }
 
     private void EnsureWholeDayCovered(WeatherType weather)

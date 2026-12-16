@@ -48,10 +48,16 @@ public sealed class ServerMain : BaseScript
         weatherPublisher.Publish(weather);
         new WeatherCommand(weather, weatherPublisher, Players, _logger).Register();
 
-        Tick += new WorldTicker(clock, weather, clockPublisher, weatherPublisher).OnTickAsync;
+        float celsius = config.Temperatures.CelsiusAt(weather.Current, clock.Now);
+        AmbientTemperaturePublisher temperaturePublisher = new(GlobalState);
+        temperaturePublisher.Publish(celsius);
+        new WeatherInfoCommand(clock, weather, config.Temperatures, Players, _logger).Register();
+
+
+        Tick += new WorldTicker(
+            clock, weather, config.Temperatures, clockPublisher, weatherPublisher, temperaturePublisher).OnTickAsync;
 
         _logger.Info(
-            $"Started at {clock.Now} with {weather.Current}: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), " +
-            $"{config.Temperatures.Count} temperature entries loaded");
+           $"Started at {clock.Now} with {weather.Current} ({celsius:0.0} °C): a game day lasts ...");
     }
 }
