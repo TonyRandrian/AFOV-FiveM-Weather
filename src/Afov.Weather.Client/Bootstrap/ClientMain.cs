@@ -10,6 +10,7 @@ public sealed class ClientMain : BaseScript
     public ClientMain()
     {
         new ClockStateListener(new ClockActuator()).Start(GlobalState);
+        new WeatherStateListener(new WeatherActuator()).Start(GlobalState);
 
         Debug.WriteLine("[Weather] Client started");
     }
