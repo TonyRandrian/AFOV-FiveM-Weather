@@ -3,6 +3,7 @@
 using Afov.Weather.Core.Clock;
 using Afov.Weather.Core.Common;
 using Afov.Weather.Core.Weather;
+using Afov.Weather.Server.Api.Commands;
 using Afov.Weather.Server.Api.Publishers;
 using Afov.Weather.Server.Configuration;
 using Afov.Weather.Server.Configuration.Sources;
@@ -43,11 +44,13 @@ public sealed class ServerMain : BaseScript
         clockPublisher.Publish(clock.Now);
         Tick += new ClockTicker(clock, clockPublisher).OnTickAsync;
 
-        WeatherState weather = WeatherState.Steady(config.Weather.StartWeather);
-        new WeatherPublisher(GlobalState).Publish(weather);
+        WorldWeather weather = new(config.Weather.StartWeather);
+        WeatherPublisher weatherPublisher = new(GlobalState);
+        weatherPublisher.Publish(weather.Current);
+        new WeatherCommand(weather, weatherPublisher, Players, _logger).Register();
 
         _logger.Info(
-            $"Started at {clock.Now} with {weather}: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), " +
+            $"Started at {clock.Now} with {weather.Current}: a game day lasts {config.Clock.DayDuration} (x{config.Clock.TimeScale:0.##}), " +
             $"{config.Temperatures.Count} temperature entries loaded");
     }
 }
