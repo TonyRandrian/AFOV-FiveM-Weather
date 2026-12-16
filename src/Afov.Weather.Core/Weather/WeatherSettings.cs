@@ -9,8 +9,10 @@ public sealed class WeatherSettings
     public WeatherType StartWeather { get; }
     public TimeSpan TransitionDuration { get; }
 
+    public WeatherCycleSettings Cycle { get; }
 
-    public WeatherSettings(WeatherType startWeather, TimeSpan transitionDuration)
+
+    public WeatherSettings(WeatherType startWeather, TimeSpan transitionDuration, WeatherCycleSettings cycle)
     {
         if (transitionDuration < TimeSpan.Zero || transitionDuration > MaximumTransitionDuration)
             throw new ArgumentOutOfRangeException(
@@ -19,5 +21,6 @@ public sealed class WeatherSettings
 
         StartWeather = startWeather;
         TransitionDuration = transitionDuration;
+        Cycle = cycle ?? throw new ArgumentNullException(nameof(cycle));
     }
 }

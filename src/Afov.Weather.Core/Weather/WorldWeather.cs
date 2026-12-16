@@ -1,10 +1,13 @@
 ﻿using System;
 
+using Afov.Weather.Core.Common;
+
 namespace Afov.Weather.Core.Weather;
 
 public sealed class WorldWeather
 {
     private readonly TimeSpan _transitionDuration;
+    private readonly WeatherCycle _cycle;
     private TimeSpan _transitionElapsed;
 
     public WeatherState Current { get; private set; }
@@ -13,18 +16,19 @@ public sealed class WorldWeather
         Current.IsSteady ? TimeSpan.Zero : _transitionDuration - _transitionElapsed;
 
 
-    public WorldWeather(WeatherType start, TimeSpan transitionDuration)
+    public WorldWeather(WeatherSettings settings, IRandom random)
     {
-        if (transitionDuration < TimeSpan.Zero)
-            throw new ArgumentOutOfRangeException(
-                nameof(transitionDuration), transitionDuration, "Transition duration must not be negative");
+        Guard.NotNull(settings, nameof(settings));
 
-        _transitionDuration = transitionDuration;
-        Current = WeatherState.Steady(start);
+        _transitionDuration = settings.TransitionDuration;
+        _cycle = new WeatherCycle(settings.Cycle, random);
+        Current = WeatherState.Steady(settings.StartWeather);
     }
 
     public WeatherState ChangeTo(WeatherType target)
     {
+        _cycle.Restart();
+
         if (target == Current.To)
             return Current;
 
@@ -44,7 +48,12 @@ public sealed class WorldWeather
             throw new ArgumentOutOfRangeException(nameof(realElapsed), realElapsed, "Elapsed time must not be negative");
 
         if (Current.IsSteady)
+        {
+            if (_cycle.TryPickNext(Current.To, realElapsed, out WeatherType next))
+                ChangeTo(next);
+
             return Current;
+        }
 
         _transitionElapsed += realElapsed;
         float progress = (float)((double)_transitionElapsed.Ticks / _transitionDuration.Ticks);

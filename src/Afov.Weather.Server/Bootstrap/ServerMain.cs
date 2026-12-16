@@ -5,6 +5,7 @@ using Afov.Weather.Core.Common;
 using Afov.Weather.Core.Weather;
 using Afov.Weather.Server.Api.Commands;
 using Afov.Weather.Server.Api.Publishers;
+using Afov.Weather.Server.Common;
 using Afov.Weather.Server.Configuration;
 using Afov.Weather.Server.Configuration.Sources;
 using Afov.Weather.Server.Logging;
@@ -43,7 +44,7 @@ public sealed class ServerMain : BaseScript
         ClockPublisher clockPublisher = new(GlobalState, config.Clock);
         clockPublisher.Publish(clock.Now);
 
-        WorldWeather weather = new(config.Weather.StartWeather, config.Weather.TransitionDuration);
+        WorldWeather weather = new(config.Weather, new SystemRandom());
         WeatherPublisher weatherPublisher = new(GlobalState);
         weatherPublisher.Publish(weather);
         new WeatherCommand(weather, weatherPublisher, Players, _logger).Register();
@@ -55,7 +56,7 @@ public sealed class ServerMain : BaseScript
 
 
         Tick += new WorldTicker(
-            clock, weather, config.Temperatures, clockPublisher, weatherPublisher, temperaturePublisher).OnTickAsync;
+            clock, weather, config.Temperatures, clockPublisher, weatherPublisher, temperaturePublisher, _logger).OnTickAsync;
 
         _logger.Info(
            $"Started at {clock.Now} with {weather.Current} ({celsius:0.0} °C): a game day lasts ...");

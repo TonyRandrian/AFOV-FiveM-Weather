@@ -1,4 +1,57 @@
 {
   "startWeather": "THUNDER",
-  "transitionDuration": "00:01:00"
+  "transitionDuration": "00:01:00",
+  "cycle": {
+    "minimumDuration": "00:01:00",
+    "maximumDuration": "00:02:00",
+    "next": {
+      "EXTRASUNNY": {
+        "EXTRASUNNY": 3,
+        "CLEAR": 3,
+        "SMOG": 1
+      },
+      "CLEAR": {
+        "CLEAR": 3,
+        "EXTRASUNNY": 2,
+        "CLOUDS": 3,
+        "SMOG": 1,
+        "FOGGY": 1
+      },
+      "CLOUDS": {
+        "CLOUDS": 2,
+        "CLEAR": 3,
+        "OVERCAST": 3
+      },
+      "SMOG": {
+        "SMOG": 1,
+        "CLEAR": 2,
+        "CLOUDS": 1
+      },
+      "FOGGY": {
+        "FOGGY": 1,
+        "CLEAR": 2,
+        "CLOUDS": 1
+      },
+      "OVERCAST": {
+        "OVERCAST": 2,
+        "CLOUDS": 2,
+        "RAIN": 3,
+        "CLEARING": 1
+      },
+      "RAIN": {
+        "RAIN": 2,
+        "THUNDER": 1,
+        "CLEARING": 3
+      },
+      "THUNDER": {
+        "THUNDER": 1,
+        "RAIN": 2,
+        "CLEARING": 2
+      },
+      "CLEARING": {
+        "CLEAR": 3,
+        "CLOUDS": 2
+      }
+    }
+  }
 }
