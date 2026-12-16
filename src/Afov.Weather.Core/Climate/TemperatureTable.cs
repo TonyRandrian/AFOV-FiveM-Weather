@@ -43,7 +43,7 @@ public sealed class TemperatureTable
 
     private float CelsiusAt(WeatherType weather, GameTime time)
     {
-        if (_entriesByWeather.TryGetValue(weather, out TemperatureEntry[]? weatherEntries) || weatherEntries is null)
+        if (!_entriesByWeather.TryGetValue(weather, out TemperatureEntry[]? weatherEntries) || weatherEntries is null)
             throw new ArgumentOutOfRangeException(nameof(weather), weather, "Unknown weather type");
 
         double hour = time.TimeOfDay.TotalHours;
