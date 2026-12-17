@@ -2,8 +2,8 @@
   "startWeather": "THUNDER",
   "transitionDuration": "00:00:30",
   "cycle": {
-    "minimumDuration": "00:00:15",
-    "maximumDuration": "00:00:30",
+    "minimumDuration": "00:01:00",
+    "maximumDuration": "00:02:00",
     "next": {
       "EXTRASUNNY": {
         "EXTRASUNNY": 3,
